@@ -26,7 +26,7 @@ public class OrderService {
         UUID orderId = UUID.randomUUID();
 
         // 1. Save to DB
-        Order order = new Order(orderId, userId, ticketId, new BigDecimal("100.00"), "PENDING", Instant.now();
+        Order order = new Order(orderId, userId, ticketId, new BigDecimal("100.00"), "PENDING", Instant.now());
         orderRepository.save(order);
 
         // Publish the Event to kafka
