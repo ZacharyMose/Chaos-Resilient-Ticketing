@@ -1,1 +1,17 @@
-spring.application.name=order-service
+server:
+  port: 8082
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/order_db
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: localhost:9094 # POINTS TO DOCKER KRaft external Port
+    producer:
+      key-serializer: pog.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframewrok.kafka.support.serializer.JsonSerializer
+

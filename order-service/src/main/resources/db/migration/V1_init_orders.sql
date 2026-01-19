@@ -1,0 +1,8 @@
+CREATE TABLE orders(
+    id UUID PRIMARY KEY,
+    user_id UUID NOT NULL ,
+    ticket_id UUID NOT NULL ,
+    amount DECIMAL(10,2) NOT NULL ,
+    status VARCHAR(20) NOT NULL , -- PENDING, PAID, CANCELLED
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)
